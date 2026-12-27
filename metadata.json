@@ -1,0 +1,6 @@
+{
+  "name": "INVOX — Premium Invoice Studio",
+  "description": "Precision invoicing workspace with Indian GST calculation, 16 studio-grade invoice templates, real-time A4 preview, PDF export, and local persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

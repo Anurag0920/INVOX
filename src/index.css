@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #17191D;
+  --color-ink-muted: #777E87;
+  --color-line: #E8EAED;
+  --color-accent: #6577F7;
+  --color-accent-hover: #5263E3;
+}
+
+:root {
+  color-scheme: light;
+  --invox-bg: #F7F8FA;
+  --invox-surface: #FFFFFF;
+  --invox-surface-muted: #F1F3F6;
+  --invox-ink: #17191D;
+  --invox-ink-secondary: #5B626D;
+  --invox-ink-muted: #777E87;
+  --invox-border: #E8EAED;
+  --invox-border-strong: #D6DAE0;
+  --invox-accent: #6577F7;
+  --invox-accent-soft: rgba(101, 119, 247, 0.1);
+}
+
+.dark {
+  color-scheme: dark;
+  --invox-bg: #0D0F13;
+  --invox-surface: #15181F;
+  --invox-surface-muted: #1D212B;
+  --invox-ink: #F2F4F8;
+  --invox-ink-secondary: #B4BAC5;
+  --invox-ink-muted: #8A92A0;
+  --invox-border: #252A35;
+  --invox-border-strong: #323947;
+  --invox-accent: #7A8AFA;
+  --invox-accent-soft: rgba(122, 138, 250, 0.16);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--invox-bg);
+  color: var(--invox-ink);
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--invox-bg);
+  color: var(--invox-ink);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(119, 126, 135, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(119, 126, 135, 0.45);
+}
+
+/* Dedicated A4 print styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #17191D !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-shell,
+  .print-main,
+  .print-page-host,
+  .print-grid-host,
+  .print-card-shell {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* Undo ScaledInvoicePreview inline scale, clipping, and fixed preview height for full-res A4 print */
+  .print-scale-outer {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-scale-frame {
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-scale-inner {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: 210mm !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  [data-testid='invoice-document'] {
+    display: block !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .invoice-print-page {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    /* 1mm under 297mm prevents 0.5px overflow from spawning a blank trailing page */
+    min-height: 296mm !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    break-inside: auto;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .invoice-print-page thead {
+    display: table-header-group;
+  }
+
+  .invoice-print-page tfoot {
+    display: table-row-group;
+  }
+
+  .invoice-print-page tr,
+  .invoice-print-row {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .invoice-print-block {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
