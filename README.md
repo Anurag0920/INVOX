@@ -116,4 +116,4 @@ See `CONTRIBUTING.md` for workflow, testing, and pull request guidelines.
 
 INVOX — Premium Invoice Studio is licensed under the [MIT License](LICENSE).
 
-**Copyright (c) 2026 Amar Chaudhary**
+**Copyright (c) 2026 Anurag Chaudhary**
